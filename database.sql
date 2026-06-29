@@ -23,8 +23,16 @@ CREATE TABLE IF NOT EXISTS closet_items (
 
 CREATE TABLE IF NOT EXISTS closet_analysis (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    item_id INT NOT NULL,
     user_id INT NOT NULL,
-    details TEXT,
+    q1 INT,
+    q2 INT,
+    q3 INT,
+    q4 INT,
+    q5 INT,
+    score INT,
+    recommendation VARCHAR(255),
     date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (item_id) REFERENCES closet_items(id) ON DELETE CASCADE
 );
